@@ -45,14 +45,20 @@ export default function RootLayout() {
   return <RootLayoutNav />;
 }
 
+import { registerForPushNotificationsAsync } from '@/utils/notifications';
+
 function RootLayoutNav() {
   const colorScheme = useColorScheme();
+
+  useEffect(() => {
+    registerForPushNotificationsAsync();
+  }, []);
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="edit/[id]" options={{ presentation: 'modal', title: 'Edit Medication' }} />
       </Stack>
     </ThemeProvider>
   );
